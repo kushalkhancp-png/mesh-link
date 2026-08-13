@@ -3,301 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#0b1220">
 <title>MeshTalk — Offline Mesh Chat</title>
 <style>
-:root{--bg:#0b1020;--panel:#111827;--panel2:#172033;--line:#2a3650;--text:#eef2ff;--muted:#9aa7bd;--accent:#67e8f9;--accent2:#a7f3d0;--danger:#fb7185;--bubble:#1c2940;--mine:#17445a;--shadow:0 12px 30px rgba(0,0,0,.25)}
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:#26344e;color:var(--text);font-weight:650}button:hover{filter:brightness(1.12)}button.primary{background:#0e7490}button.good{background:#166534}button.danger{background:#7f1d1d}
-input,textarea{width:100%;background:#0d1424;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:100px}
-.app{height:100%;display:grid;grid-template-columns:300px 1fr;overflow:hidden}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow:auto}.brand{font-size:24px;font-weight:800;letter-spacing:-.5px}.tag{font-size:12px;color:var(--muted);margin-top:2px}.section{margin-top:22px}.section h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 9px}.me{display:flex;gap:10px;align-items:center;background:var(--panel2);padding:10px;border-radius:12px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0e7490;font-weight:800}.peer{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px}.peer:hover{background:#182238}.dot{width:9px;height:9px;border-radius:50%;background:#64748b}.dot.on{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.1)}.peer-info{min-width:0;flex:1}.peer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.peer-meta{font-size:11px;color:var(--muted);margin-top:2px}.empty{font-size:13px;color:var(--muted);line-height:1.5}.main{display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#0d1424,#0a0f1d)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:rgba(17,24,39,.9);backdrop-filter:blur(8px)}.status{font-size:13px;color:var(--muted)}.status strong{color:var(--text)}.messages{padding:20px;overflow:auto}.msg{max-width:min(760px,88%);margin:0 auto 12px}.msg.mine{margin-left:auto;margin-right:0}.msg-head{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;margin:0 5px 4px}.msg.mine .msg-head{justify-content:flex-end}.bubble{background:var(--bubble);border:1px solid #263652;border-radius:14px 14px 14px 4px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.mine .bubble{background:var(--mine);border-radius:14px 14px 4px 14px;border-color:#1f5d76}.hop{font-size:10px;color:#7dd3fc;margin-top:4px}.system{max-width:760px;margin:15px auto;text-align:center;color:var(--muted);font-size:12px}.composer{display:flex;gap:9px;padding:12px 18px;border-top:1px solid var(--line);background:var(--panel)}.composer input{flex:1}.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.card{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.card h2{margin:0 0 7px}.card p{color:var(--muted);font-size:13px;line-height:1.55}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;min-height:130px}.notice{padding:10px 12px;border:1px solid #36516b;background:#102234;border-radius:10px;color:#cfe7f5;font-size:12px;line-height:1.5}.hidden{display:none!important}.tiny{font-size:11px;color:var(--muted)}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:12px}.messages{padding:14px}.composer{padding:10px}.msg{max-width:94%}.mobile-peers{display:block!important}}
-.mobile-peers{display:none}
+:root{--bg:#07111f;--panel:#0d1828;--panel2:#122238;--line:#22344d;--text:#f4f7fb;--muted:#9eb0c7;--accent:#22d3ee;--accent2:#34d399;--danger:#fb7185;--bubble:#16263d;--mine:#0d4b61;--shadow:0 18px 55px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:12px;padding:11px 14px;background:#20334e;color:var(--text);font-weight:750;transition:.15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:active{transform:none}button.primary{background:linear-gradient(135deg,#0891b2,#0e7490)}button.good{background:#087f5b}button.danger{background:#7f1d1d}.iconbtn{padding:9px 11px;background:transparent;border-color:var(--line)}
+input,textarea{width:100%;background:#091322;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.09)}textarea{resize:vertical;min-height:110px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.45}
+.app{height:100%;display:grid;grid-template-columns:300px 1fr;overflow:hidden}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow:auto}.brand{font-size:25px;font-weight:900;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);margin-top:2px}.section{margin-top:20px}.section h3{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin:0 0 9px}.me{display:flex;gap:10px;align-items:center;background:var(--panel2);padding:11px;border-radius:14px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0e7490;font-weight:900}.peer{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px}.peer:hover{background:#18283f}.dot{width:9px;height:9px;border-radius:50%;background:#64748b}.dot.on{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.1)}.peer-info{min-width:0;flex:1}.peer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.peer-meta{font-size:11px;color:var(--muted);margin-top:2px}.empty{font-size:13px;color:var(--muted);line-height:1.5}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button:last-child{grid-column:1/-1}
+.main{display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#0b1423,#07101d);min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(13,24,40,.92);backdrop-filter:blur(10px)}.status{font-size:12px;color:var(--muted);margin-top:2px}.status strong{color:var(--text)}.messages{padding:20px;overflow:auto}.msg{max-width:min(760px,88%);margin:0 auto 12px}.msg.mine{margin-left:auto;margin-right:0}.msg-head{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;margin:0 5px 4px}.msg.mine .msg-head{justify-content:flex-end}.bubble{background:var(--bubble);border:1px solid #263b58;border-radius:15px 15px 15px 5px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.mine .bubble{background:var(--mine);border-radius:15px 15px 5px 15px;border-color:#1f627a}.hop{font-size:10px;color:#7dd3fc;margin-top:4px}.system{max-width:760px;margin:15px auto;text-align:center;color:var(--muted);font-size:12px}.empty-chat{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}.empty-chat .big{font-size:45px;margin-bottom:8px}.composer{display:flex;gap:9px;padding:12px 18px;border-top:1px solid var(--line);background:var(--panel)}.composer input{flex:1}.composer button{min-width:76px}.mobile-connect{display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.74);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.show{display:flex}.card{width:min(700px,100%);max-height:94vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h2{margin:0 0 6px;font-size:22px}.card p{color:var(--muted);font-size:13px;line-height:1.55}.stepbar{display:flex;gap:7px;margin:14px 0}.step{flex:1;padding:8px;border-radius:9px;text-align:center;font-size:11px;background:#17263a;color:var(--muted)}.step.active{background:#0e4f64;color:#e6fbff}.notice{padding:11px 12px;border:1px solid #36516b;background:#102234;border-radius:12px;color:#cfe7f5;font-size:12px;line-height:1.55}.warn{border-color:#665126;background:#2a2110;color:#f6dfaa}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.tiny{font-size:11px;color:var(--muted)}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}.copyline{display:grid;grid-template-columns:1fr auto;gap:8px}.shortcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:900;letter-spacing:.16em;text-align:center}.hidden{display:none!important}.howto ol{padding-left:21px}.howto li{margin:9px 0;color:#d9e4f1;line-height:1.45}.pill{display:inline-block;padding:3px 7px;border-radius:999px;background:#17334a;color:#9eeaf5;font-size:10px;font-weight:800}.hr{height:1px;background:var(--line);margin:16px 0}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:11px 12px}.mobile-connect{display:block}.messages{padding:14px}.composer{padding:10px}.msg{max-width:94%}.mobile-connect{display:block}.desktop-only{display:none!important}.top-actions{display:flex;gap:6px}.top-actions button{padding:8px 10px}.card{padding:16px}}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="sidebar">
-    <div class="brand">MeshTalk</div>
-    <div class="tag">Private, local, peer-to-peer chat</div>
-    <div class="section">
-      <div class="me"><div class="avatar" id="meAvatar">?</div><div><div id="meName">Not set</div><div class="tiny" id="meId"></div></div></div>
-    </div>
-    <div class="section">
-      <h3>Connected peers</h3>
-      <div id="peerList"><div class="empty">No peers connected yet.</div></div>
-    </div>
-    <div class="section">
-      <h3>Network</h3>
-      <div class="row">
-        <button class="primary" id="startBtn">Start network</button>
-        <button id="joinBtn">Join network</button>
-      </div>
-      <div style="height:8px"></div>
-      <button style="width:100%" id="inviteBtn">Create invite for a peer</button>
-    </div>
-    <div class="section">
-      <button style="width:100%" id="nameBtn">Change display name</button>
-      <div style="height:7px"></div>
-      <button style="width:100%" id="clearBtn" class="danger">Clear local chat</button>
-    </div>
+    <div class="brand">Mesh<span>Talk</span></div>
+    <div class="tag">Chat directly. Relay through friends. No internet.</div>
+    <div class="section"><div class="me"><div class="avatar" id="meAvatar">?</div><div><div id="meName">Not set</div><div class="tiny" id="meId"></div></div></div></div>
+    <div class="section"><h3>Peers</h3><div id="peerList"><div class="empty">No direct peers yet.</div></div></div>
+    <div class="section"><h3>Connect</h3><div class="side-actions"><button class="primary" id="startBtn">＋ Start network</button><button id="joinBtn">Join</button><button id="inviteBtn">Create another invite</button></div></div>
+    <div class="section"><button style="width:100%" id="howBtn">How to use</button><div style="height:7px"></div><button style="width:100%" id="nameBtn">Change name</button><div style="height:7px"></div><button style="width:100%" id="clearBtn" class="danger">Clear chat</button></div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div><strong>Mesh room</strong><div class="status" id="netStatus">Offline · no WebRTC links</div></div>
-      <div class="tiny">DTLS-encrypted WebRTC data channels</div>
+      <div><strong>Mesh room</strong><div class="status" id="netStatus">Offline · connect a device to start</div></div>
+      <div class="top-actions"><button class="iconbtn mobile-connect" id="mobileConnect">Connect</button><button class="iconbtn" id="topHow">?</button></div>
     </header>
     <section class="messages" id="messages"></section>
-    <form class="composer" id="composer">
-      <input id="messageInput" autocomplete="off" placeholder="Type a message…" disabled>
-      <button class="primary" type="submit" id="sendBtn" disabled>Send</button>
-    </form>
+    <form class="composer" id="composer"><input id="messageInput" autocomplete="off" placeholder="Connect to a peer to start chatting…" disabled><button class="primary" type="submit" id="sendBtn" disabled>Send</button></form>
   </main>
 </div>
 
-<div class="modal" id="setupModal">
-  <div class="card">
-    <h2>Welcome to MeshTalk</h2>
-    <p>Choose a display name. Everything is stored only in this browser. No server, analytics, CDN, STUN, or TURN service is used.</p>
-    <input id="setupName" maxlength="32" placeholder="Your name">
-    <div style="height:10px"></div><button class="primary" style="width:100%" id="saveSetup">Continue</button>
-  </div>
-</div>
+<div class="modal" id="setupModal"><div class="card">
+  <h2>Welcome to MeshTalk 👋</h2><p>Pick the name other devices will see. Your messages stay in this browser.</p>
+  <input id="setupName" maxlength="32" placeholder="e.g. Alex" autofocus>
+  <div style="height:10px"></div><button class="primary" style="width:100%" id="saveSetup">Continue</button>
+</div></div>
 
-<div class="modal" id="signalModal">
-  <div class="card">
-    <h2 id="signalTitle">Manual WebRTC signaling</h2>
-    <div class="notice" id="signalHelp"></div>
-    <div style="height:10px"></div>
-    <label class="tiny">Your local code</label>
-    <textarea id="localCode" class="code" readonly></textarea>
-    <div style="height:8px"></div>
-    <div class="row">
-      <button id="copyLocal">Copy code</button>
-      <button id="closeSignal">Close</button>
-    </div>
-    <div id="remoteWrap" style="margin-top:14px">
-      <label class="tiny">Paste the other device's code</label>
-      <textarea id="remoteCode" class="code" placeholder="Paste the offer or answer here…"></textarea>
-      <div style="height:8px"></div><button class="good" id="applyRemote" style="width:100%">Apply code</button>
-    </div>
+<div class="modal" id="signalModal"><div class="card">
+  <h2 id="signalTitle">Connect a device</h2>
+  <div class="stepbar"><div class="step active" id="step1">1. Share</div><div class="step" id="step2">2. Paste reply</div><div class="step" id="step3">3. Connected</div></div>
+  <div class="notice" id="signalHelp"></div>
+  <div id="friendlyCodeWrap" style="margin-top:14px">
+    <div class="labelrow"><label class="tiny">Easy pairing label</label><span class="pill">for people</span></div>
+    <div class="copyline"><input id="friendlyCode" class="shortcode" readonly><button id="copyFriendly">Copy</button></div>
+    <div class="tiny" style="margin-top:6px">This short code identifies the invite. It does not replace the WebRTC connection data below.</div>
   </div>
-</div>
+  <div style="margin-top:14px"><div class="labelrow"><label class="tiny">Connection code</label><button class="iconbtn" id="copyLocal">Copy</button></div><textarea id="localCode" class="code" readonly></textarea></div>
+  <div id="remoteWrap" style="margin-top:14px">
+    <div class="labelrow"><label class="tiny">Paste the other device's connection code</label></div>
+    <textarea id="remoteCode" class="code" placeholder="Paste the code here…"></textarea>
+    <div style="height:8px"></div><button class="good" id="applyRemote" style="width:100%">Continue</button>
+  </div>
+  <div class="row" style="margin-top:10px"><button id="closeSignal">Close</button><button id="helpFromSignal">How does this work?</button></div>
+  <div class="notice warn" style="margin-top:12px">Tip: on phones, use the Copy button and send the connection code to the other phone using any offline method available (nearby share, QR app, read aloud, etc.). MeshTalk itself makes no internet request.</div>
+</div></div>
+
+<div class="modal" id="howModal"><div class="card howto">
+  <h2>How to use MeshTalk</h2><p>The simple version: <b>one phone starts</b>, <b>the other joins</b>, and they exchange two codes. After that, messages travel directly between connected devices.</p>
+  <div class="hr"></div>
+  <ol>
+    <li><b>Open MeshTalk on both devices.</b> Give each device a name.</li>
+    <li><b>Device A:</b> tap <b>Start network</b>. Tap <b>Copy</b> next to Connection code and give that code to Device B.</li>
+    <li><b>Device B:</b> tap <b>Join</b>, paste A's code, then tap <b>Continue</b>. B gets an answer code.</li>
+    <li><b>Device B:</b> copy the answer and send it back to Device A.</li>
+    <li><b>Device A:</b> paste the answer into the open connection window and tap <b>Continue</b>.</li>
+    <li>When the status says <b>mesh active</b>, start chatting. A message can be relayed through other connected MeshTalk devices.</li>
+  </ol>
+  <div class="notice"><b>Why is the real connection code not only 6 digits?</b><br>WebRTC needs SDP/ICE connection information to build a direct browser-to-browser link. A tiny PIN cannot contain all of that information by itself. MeshTalk therefore gives you a short, human-friendly label <b>and</b> a compact connection code. The code is compressed when the browser supports it.</div>
+  <div class="hr"></div>
+  <p><b>Important:</b> automatic discovery from a peer list cannot create a new WebRTC link by itself. Each new physical link needs one manual signaling exchange. Once links exist, the mesh can relay chat across them without a server.</p>
+  <button class="primary" style="width:100%" id="closeHow">Got it</button>
+</div></div>
 
 <script>
-(() => {
-'use strict';
-
-/*
-  MeshTalk architecture:
-  1. Each browser owns a stable-ish random node ID and a display name.
-  2. Each RTCPeerConnection has one ordered/reliable RTCDataChannel.
-  3. Manual signaling carries only SDP + ICE candidates. We wait for ICE gathering
-     to complete before encoding SDP, which makes copy/paste self-contained.
-     No public STUN/TURN servers are configured, so same-LAN host candidates are used.
-  4. Chat messages are gossip/flood-routed. A message ID is cached before display
-     and forwarding, preventing loops and duplicate bubbles. TTL bounds the flood.
-  5. Peers exchange a compact list of node IDs/names. That list is informational and
-     helps users see the wider mesh. WebRTC still needs a signaling exchange for each
-     new physical link; browsers cannot magically open a connection from a peer list.
-     The "Create invite for a peer" button makes that limitation explicit and provides
-     the next signaling artifact without requiring a server.
-*/
-
-const KEY='meshtalk.v1';
-const state={
-  me:null, peers:new Map(), seen:new Map(), messages:[], pcByPeer:new Map(),
-  pendingRole:null, pendingPeerId:null
-};
+(()=>{'use strict';
+const KEY='meshtalk.v2';
+const state={me:null,peers:new Map(),seen:new Map(),messages:[],pcByPeer:new Map(),pendingPeerId:null,pendingRole:null};
 const $=id=>document.getElementById(id);
-
-function b64uEncode(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function b64uDecode(s){s=s.trim().replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return JSON.parse(decodeURIComponent(escape(atob(s))))}
-function now(){return Date.now()}
+const enc=new TextEncoder(),dec=new TextDecoder();
 function id(){return crypto.getRandomValues(new Uint32Array(4)).join('-')+'-'+Math.random().toString(36).slice(2,9)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function initials(n){return (n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?'}
 function save(){localStorage.setItem(KEY,JSON.stringify({me:state.me,messages:state.messages}))}
-function load(){
-  try{
-    const x=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(x?.me)state.me=x.me;
-    if(Array.isArray(x?.messages))state.messages=x.messages;
-  }catch(e){}
-  if(!state.me) $('setupModal').classList.add('show'); else renderIdentity();
-  renderMessages();
-}
-function renderIdentity(){
-  $('meName').textContent=state.me.name;
-  $('meAvatar').textContent=initials(state.me.name);
-  $('meId').textContent=state.me.id.slice(0,12)+'…';
-}
-function addSystem(text){$('messages').insertAdjacentHTML('beforeend','<div class="system">'+esc(text)+'</div>'); $('messages').scrollTop=$('messages').scrollHeight}
-function renderMessages(){
-  $('messages').innerHTML='';
-  for(const m of state.messages){
-    const mine=m.senderId===state.me?.id;
-    const d=new Date(m.ts);
-    $('messages').insertAdjacentHTML('beforeend',
-      `<div class="msg ${mine?'mine':''}"><div class="msg-head"><strong>${esc(m.senderName)}</strong><span>${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div><div class="bubble">${esc(m.text)}</div><div class="hop">${mine?'sent':'relayed'} · TTL ${m.ttl}</div></div>`);
-  }
-  $('messages').scrollTop=$('messages').scrollHeight;
-}
-function cleanupSeen(){
-  const cutoff=now()-30*60*1000;
-  for(const [k,t] of state.seen)if(t<cutoff)state.seen.delete(k);
-}
-setInterval(cleanupSeen,120000);
-
-function updateUI(){
-  const list=[...state.peers.values()].filter(p=>p.dc?.readyState==='open');
-  $('peerList').innerHTML=list.length?list.map(p=>{
-    const hops=(p.distance??1);
-    return `<div class="peer"><span class="dot on"></span><div class="peer-info"><div class="peer-name">${esc(p.name||p.id.slice(0,8))}</div><div class="peer-meta">direct · ${hops} hop${hops===1?'':'s'}</div></div></div>`;
-  }).join(''):'<div class="empty">No peers connected yet.</div>';
-  $('netStatus').innerHTML=list.length?`<strong>${list.length} direct peer${list.length===1?'':'s'}</strong> · mesh active`:'Offline · no WebRTC links';
-  $('messageInput').disabled=list.length===0;
-  $('sendBtn').disabled=list.length===0;
-}
-function addPeer(peerId,name,dc,pc,distance=1){
-  let p=state.peers.get(peerId);
-  if(!p)p={id:peerId,name:name||peerId.slice(0,8),distance};
-  p.name=name||p.name;p.dc=dc;p.pc=pc;p.distance=Math.min(p.distance||99,distance);
-  state.peers.set(peerId,p);
-  dc.onopen=()=>{addSystem('Connected to '+p.name); updateUI(); sendHello(p);};
-  dc.onclose=()=>{addSystem(p.name+' disconnected');updateUI()};
-  dc.onerror=()=>updateUI();
-  dc.onmessage=e=>handlePacket(p,e.data);
-  updateUI();
-}
-function sendPacket(peerId,obj){
-  const p=state.peers.get(peerId);
-  if(p?.dc?.readyState==='open')try{p.dc.send(JSON.stringify(obj));}catch(e){}
-}
-function broadcast(obj,exceptId=null){
-  for(const [pid,p] of state.peers)if(pid!==exceptId&&p.dc?.readyState==='open')try{p.dc.send(JSON.stringify(obj))}catch(e){}
-}
-function sendHello(p){
-  const peers=[{id:state.me.id,name:state.me.name}];
-  for(const q of state.peers.values())peers.push({id:q.id,name:q.name});
-  sendPacket(p.id,{type:'hello',from:state.me.id,name:state.me.name,peers});
-}
-function handlePacket(from,raw){
-  let m;try{m=JSON.parse(raw)}catch(e){return}
-  if(m.type==='hello'){
-    if(m.from && m.from!==state.me.id){
-      if(!state.peers.has(m.from)){
-        // The remote peer may have told us about a node we do not directly reach.
-        // We keep it as metadata, but do not fake a WebRTC connection.
-        state.peers.set(m.from,{id:m.from,name:m.name||m.from.slice(0,8),distance:(from.distance||1)+1,dc:null,pc:null});
-      }
-      updateUI();
-    }
-    return;
-  }
-  if(m.type==='chat' && m.msg)receiveMessage(m.msg,from.id);
-}
-function receiveMessage(msg,fromId){
-  if(!msg.id || state.seen.has(msg.id))return;
-  state.seen.set(msg.id,now());
-  state.messages.push(msg);save();renderMessages();
-  // Forward exactly once per node, excluding the link the message came from.
-  if((msg.ttl||0)>0){
-    const forwarded={...msg,ttl:msg.ttl-1};
-    broadcast({type:'chat',msg:forwarded},fromId);
-  }
-}
-function sendText(text){
-  text=text.trim(); if(!text)return;
-  const msg={id:id(),senderId:state.me.id,senderName:state.me.name,ts:now(),ttl:8,text};
-  state.seen.set(msg.id,now());state.messages.push(msg);save();renderMessages();
-  broadcast({type:'chat',msg});
-}
-function waitIce(pc){
-  if(pc.iceGatheringState==='complete')return Promise.resolve();
-  return new Promise(resolve=>{
-    const done=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',done);resolve()}};
-    pc.addEventListener('icegatheringstatechange',done);
-    setTimeout(resolve,12000);
-  });
-}
-function makePC(peerId,initiator){
-  const pc=new RTCPeerConnection({iceServers:[]});
-  state.pcByPeer.set(peerId,pc);
-  pc.onconnectionstatechange=()=>{
-    if(['failed','closed'].includes(pc.connectionState)){try{pc.close()}catch(e){};updateUI()}
-  };
-  pc.ondatachannel=e=>{const dc=e.channel; addPeer(peerId,'Peer '+peerId.slice(0,8),dc,pc,1)};
-  return pc;
-}
-async function createOffer(){
-  const peerId=id();state.pendingPeerId=peerId;state.pendingRole='offer';
-  const pc=makePC(peerId,true);
-  const dc=pc.createDataChannel('meshtalk',{ordered:true});
-  addPeer(peerId,'Waiting for peer…',dc,pc,1);
-  const offer=await pc.createOffer();await pc.setLocalDescription(offer);await waitIce(pc);
-  const blob={v:1,kind:'offer',peerId,description:pc.localDescription};
-  openSignal('Your offer is ready','Copy this offer to the other device. That device will paste it into Join network and return an answer.','offer',b64uEncode(blob));
-}
-async function acceptOffer(code){
-  const x=b64uDecode(code);
-  if(x.kind!=='offer'||!x.description)throw Error('That code is not a MeshTalk offer.');
-  const peerId=x.peerId||id();state.pendingPeerId=peerId;state.pendingRole='answer';
-  const pc=makePC(peerId,false);
-  await pc.setRemoteDescription(x.description);
-  const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await waitIce(pc);
-  const blob={v:1,kind:'answer',peerId,description:pc.localDescription};
-  openSignal('Your answer is ready','Copy this answer back to the person who created the offer. They must use Complete connection to paste it.','answer',b64uEncode(blob));
-}
-async function acceptAnswer(code){
-  const x=b64uDecode(code);
-  if(x.kind!=='answer'||!x.description)throw Error('That code is not a MeshTalk answer.');
-  const peerId=state.pendingPeerId;
-  const pc=state.pcByPeer.get(peerId);
-  if(!pc)throw Error('No pending offer exists in this browser. Start network again.');
-  await pc.setRemoteDescription(x.description);
-  addSystem('Answer applied; waiting for the local data channel to open…');
-  $('signalModal').classList.remove('show');
-}
-function openSignal(title,help,mode,local){
-  $('signalTitle').textContent=title;$('signalHelp').textContent=help;$('localCode').value=local;
-  $('remoteCode').value='';$('remoteWrap').classList.toggle('hidden',mode==='answer');
-  $('signalModal').dataset.mode=mode;$('signalModal').classList.add('show');
-}
-$('saveSetup').onclick=()=>{
-  const name=$('setupName').value.trim().slice(0,32);
-  if(!name)return;
-  state.me={id:id(),name};save();renderIdentity();$('setupModal').classList.remove('show');
-};
-$('nameBtn').onclick=()=>{
-  const n=prompt('Display name',state.me.name);
-  if(n?.trim()){state.me.name=n.trim().slice(0,32);save();renderIdentity();broadcast({type:'hello',from:state.me.id,name:state.me.name,peers:[{id:state.me.id,name:state.me.name}]})}
-};
-$('startBtn').onclick=async()=>{try{await createOffer()}catch(e){alert(e.message||e)}};
-$('joinBtn').onclick=()=>{
-  $('signalTitle').textContent='Join network';
-  $('signalHelp').textContent='Paste an offer from another MeshTalk device. This browser will create an answer.';
-  $('localCode').value='';$('remoteCode').value='';$('remoteWrap').classList.remove('hidden');$('signalModal').dataset.mode='join';$('signalModal').classList.add('show');
-};
-$('inviteBtn').onclick=async()=>{
-  // A fresh offer is the portable "physical link invitation". It can be carried
-  // over in person; once the answer returns, the new link becomes another relay edge.
-  try{await createOffer()}catch(e){alert(e.message||e)}
-};
-$('applyRemote').onclick=async()=>{
-  const code=$('remoteCode').value.trim();if(!code)return;
-  try{
-    const mode=$('signalModal').dataset.mode;
-    if(mode==='join')await acceptOffer(code);else if(mode==='offer')await acceptAnswer(code);
-    else throw Error('Choose Join network or create an offer first.');
-  }catch(e){alert('Could not apply code: '+(e.message||e))}
-};
-$('copyLocal').onclick=async()=>{try{await navigator.clipboard.writeText($('localCode').value);$('copyLocal').textContent='Copied';setTimeout(()=>$('copyLocal').textContent='Copy code',1200)}catch(e){$('localCode').select();document.execCommand('copy')}};
-$('closeSignal').onclick=()=>$('signalModal').classList.remove('show');
-$('clearBtn').onclick=()=>{if(confirm('Delete all locally stored chat messages?')){state.messages=[];save();renderMessages()}};
-$('composer').onsubmit=e=>{e.preventDefault();sendText($('messageInput').value);$('messageInput').value='';};
-window.addEventListener('beforeunload',()=>{for(const p of state.pcByPeer.values())try{p.close()}catch(e){}});
-
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x?.me)state.me=x.me;if(Array.isArray(x?.messages))state.messages=x.messages}catch(e){}if(!state.me)$('setupModal').classList.add('show');else renderIdentity();renderMessages()}
+function renderIdentity(){$('meName').textContent=state.me.name;$('meAvatar').textContent=initials(state.me.name);$('meId').textContent=state.me.id.slice(0,12)+'…'}
+function addSystem(t){$('messages').insertAdjacentHTML('beforeend','<div class="system">'+esc(t)+'</div>');$('messages').scrollTop=$('messages').scrollHeight}
+function renderMessages(){if(!state.messages.length){$('messages').innerHTML='<div class="empty-chat"><div><div class="big">💬</div><b>No messages yet</b><div style="margin-top:5px">Connect to another device, then say hello.</div></div></div>';return}$('messages').innerHTML='';for(const m of state.messages){const mine=m.senderId===state.me?.id;const d=new Date(m.ts);$('messages').insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''}"><div class="msg-head"><strong>${esc(m.senderName)}</strong><span>${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div><div class="bubble">${esc(m.text)}</div><div class="hop">${mine?'sent':'relayed'} · ${m.hops?m.hops+' hop'+(m.hops===1?'':'s'):''}</div></div>`)}$('messages').scrollTop=$('messages').scrollHeight}
+function updateUI(){const direct=[...state.peers.values()].filter(p=>p.dc?.readyState==='open');$('peerList').innerHTML=direct.length?direct.map(p=>`<div class="peer"><span class="dot on"></span><div class="peer-info"><div class="peer-name">${esc(p.name||p.id.slice(0,8))}</div><div class="peer-meta">direct · ${p.distance||1} hop${(p.distance||1)===1?'':'s'}</div></div></div>`).join(''):'<div class="empty">No direct peers yet.<br>Use Start network or Join.</div>';$('netStatus').innerHTML=direct.length?`<strong>${direct.length} direct peer${direct.length===1?'':'s'}</strong> · mesh active`:'Offline · connect a device to start';$('messageInput').disabled=!direct.length;$('sendBtn').disabled=!direct.length;if(direct.length)$('messageInput').placeholder='Type a message…'}
+function sendPacket(peerId,obj){const p=state.peers.get(peerId);if(p?.dc?.readyState==='open')try{p.dc.send(JSON.stringify(obj))}catch(e){}}
+function broadcast(obj,except=null){for(const [pid,p] of state.peers)if(pid!==except&&p.dc?.readyState==='open')try{p.dc.send(JSON.stringify(obj))}catch(e){}}
+function addPeer(peerId,name,dc,pc,distance=1){let p=state.peers.get(peerId);if(!p)p={id:peerId,name:name||'Peer '+peerId.slice(0,8),distance};p.name=name||p.name;p.dc=dc;p.pc=pc;p.distance=Math.min(p.distance||99,distance);state.peers.set(peerId,p);dc.onopen=()=>{addSystem('Connected to '+p.name);updateUI();sendHello(p)};dc.onclose=()=>{addSystem(p.name+' disconnected');updateUI()};dc.onerror=updateUI;dc.onmessage=e=>handlePacket(p,e.data);updateUI()}
+function sendHello(p){const peers=[{id:state.me.id,name:state.me.name}];for(const q of state.peers.values())peers.push({id:q.id,name:q.name});sendPacket(p.id,{type:'hello',from:state.me.id,name:state.me.name,peers})}
+function handlePacket(from,raw){let x;try{x=JSON.parse(raw)}catch(e){return}if(x.type==='hello'){for(const q of (x.peers||[])){if(q.id&&q.id!==state.me.id&&!state.peers.has(q.id))state.peers.set(q.id,{id:q.id,name:q.name||q.id.slice(0,8),distance:(from.distance||1)+1,dc:null,pc:null})}updateUI();return}if(x.type==='chat'&&x.msg)receiveMessage(x.msg,from.id)}
+function receiveMessage(msg,fromId){if(!msg.id||state.seen.has(msg.id))return;state.seen.set(msg.id,Date.now());const shown={...msg,hops:(msg.hops||0)+1};state.messages.push(shown);save();renderMessages();if((msg.ttl||0)>0)broadcast({type:'chat',msg:{...msg,ttl:msg.ttl-1,hops:(msg.hops||0)+1}},fromId);beep()}
+function sendText(text){text=text.trim();if(!text)return;const msg={id:id(),senderId:state.me.id,senderName:state.me.name,ts:Date.now(),ttl:8,hops:0,text};state.seen.set(msg.id,Date.now());state.messages.push(msg);save();renderMessages();broadcast({type:'chat',msg});beep()}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=720;g.gain.value=.025;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.07)}catch(e){}}
+function waitIce(pc){if(pc.iceGatheringState==='complete')return Promise.resolve();return new Promise(resolve=>{const done=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',done);resolve()}};pc.addEventListener('icegatheringstatechange',done);setTimeout(resolve,12000)})}
+function makePC(peerId){const pc=new RTCPeerConnection({iceServers:[]});state.pcByPeer.set(peerId,pc);pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))updateUI()};pc.ondatachannel=e=>addPeer(peerId,'Peer '+peerId.slice(0,8),e.channel,pc,1);return pc}
+async function pack(obj){const raw=enc.encode(JSON.stringify(obj));if('CompressionStream' in window){try{const cs=new CompressionStream('deflate');const w=cs.writable.getWriter();w.write(raw);w.close();const buf=await new Response(cs.readable).arrayBuffer();return 'MT2C.'+bytesToB64(new Uint8Array(buf))}catch(e){}}return 'MT2.'+bytesToB64(raw)}
+async function unpack(code){code=code.trim();let b64=code.replace(/^MT2C?\./,'');const bytes=b64ToBytes(b64);if(code.startsWith('MT2C.')&&'DecompressionStream' in window){const ds=new DecompressionStream('deflate');const w=ds.writable.getWriter();w.write(bytes);w.close();return JSON.parse(dec.decode(await new Response(ds.readable).arrayBuffer()))}return JSON.parse(dec.decode(bytes))}
+function bytesToB64(bytes){let s='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64ToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
+function friendly(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(6));for(const n of r)s+=a[n%a.length];return s.match(/.{1,3}/g).join('-')}
+function setSteps(n){[$('step1'),$('step2'),$('step3')].forEach((x,i)=>x.classList.toggle('active',i<n))}
+async function createOffer(){const peerId=id();state.pendingPeerId=peerId;state.pendingRole='offer';const pc=makePC(peerId);const dc=pc.createDataChannel('meshtalk',{ordered:true});addPeer(peerId,'Waiting for peer…',dc,pc,1);const offer=await pc.createOffer();await pc.setLocalDescription(offer);await waitIce(pc);const code=await pack({v:2,kind:'offer',peerId,description:pc.localDescription});openSignal('Start network','Copy the connection code and send it to the device that wants to join. They will send an answer back.','offer',code)}
+async function acceptOffer(code){const x=await unpack(code);if(x.kind!=='offer'||!x.description)throw Error('That is not a MeshTalk connection code.');const peerId=x.peerId||id();state.pendingPeerId=peerId;state.pendingRole='answer';const pc=makePC(peerId);await pc.setRemoteDescription(x.description);const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await waitIce(pc);const out=await pack({v:2,kind:'answer',peerId,description:pc.localDescription});openSignal('Send answer back','Copy the answer and send it back to the person who started the network.','answer',out)}
+async function acceptAnswer(code){const x=await unpack(code);if(x.kind!=='answer'||!x.description)throw Error('That is not a MeshTalk answer.');const pc=state.pcByPeer.get(state.pendingPeerId);if(!pc)throw Error('This browser has no pending invite. Tap Start network again.');await pc.setRemoteDescription(x.description);setSteps(3);addSystem('Answer applied. Connecting…');setTimeout(()=>{$('signalModal').classList.remove('show')},500)}
+function openSignal(title,help,mode,local){$('signalTitle').textContent=title;$('signalHelp').textContent=help;$('localCode').value=local;$('friendlyCode').value=friendly();$('remoteCode').value='';$('remoteWrap').classList.toggle('hidden',mode==='answer');$('signalModal').dataset.mode=mode;$('signalModal').classList.add('show');setSteps(mode==='answer'?2:1)}
+async function copyText(text,btn){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const old=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=old,1200)}
+$('saveSetup').onclick=()=>{const name=$('setupName').value.trim().slice(0,32);if(!name)return;state.me={id:id(),name};save();renderIdentity();$('setupModal').classList.remove('show')};$('setupName').onkeydown=e=>{if(e.key==='Enter')$('saveSetup').click()};
+$('startBtn').onclick=async()=>{try{await createOffer()}catch(e){alert(e.message||e)}};$('inviteBtn').onclick=async()=>{try{await createOffer()}catch(e){alert(e.message||e)}};
+$('joinBtn').onclick=()=>{openSignal('Join network','Paste the connection code from the device that started the network. MeshTalk will create an answer for them.','join','');$('localCode').value='';$('friendlyCode').value='JOIN';setSteps(1)};
+$('mobileConnect').onclick=()=>$('joinBtn').click();$('copyLocal').onclick=()=>copyText($('localCode').value,$('copyLocal'));$('copyFriendly').onclick=()=>copyText($('friendlyCode').value,$('copyFriendly'));
+$('applyRemote').onclick=async()=>{const code=$('remoteCode').value.trim();if(!code)return alert('Paste a connection code first.');try{const mode=$('signalModal').dataset.mode;if(mode==='join')await acceptOffer(code);else if(mode==='offer')await acceptAnswer(code);else throw Error('Open Start network or Join first.')}catch(e){alert('Could not use that code: '+(e.message||e))}};
+$('closeSignal').onclick=()=>$('signalModal').classList.remove('show');$('helpFromSignal').onclick=()=>{$('signalModal').classList.remove('show');$('howModal').classList.add('show')};$('howBtn').onclick=()=>$('howModal').classList.add('show');$('topHow').onclick=()=>$('howModal').classList.add('show');$('closeHow').onclick=()=>$('howModal').classList.remove('show');
+$('nameBtn').onclick=()=>{const n=prompt('Display name',state.me.name);if(n?.trim()){state.me.name=n.trim().slice(0,32);save();renderIdentity();broadcast({type:'hello',from:state.me.id,name:state.me.name,peers:[{id:state.me.id,name:state.me.name}]})}};
+$('clearBtn').onclick=()=>{if(confirm('Delete all locally stored chat messages?')){state.messages=[];save();renderMessages()}};$('composer').onsubmit=e=>{e.preventDefault();sendText($('messageInput').value);$('messageInput').value=''};
+window.addEventListener('beforeunload',()=>{for(const p of state.pcByPeer.values())try{p.close()}catch(e){}});setInterval(()=>{const cut=Date.now()-30*60e3;for(const [k,t] of state.seen)if(t<cut)state.seen.delete(k)},120000);
 load();updateUI();
 })();
 </script>
