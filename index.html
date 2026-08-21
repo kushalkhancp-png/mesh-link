@@ -6,25 +6,244 @@
 <meta name="theme-color" content="#0b1220">
 <title>MeshTalk — Offline Mesh Chat</title>
 <style>
-:root{--bg:#07111f;--panel:#0d1828;--panel2:#122238;--line:#22344d;--text:#f4f7fb;--muted:#9eb0c7;--accent:#22d3ee;--accent2:#34d399;--danger:#fb7185;--bubble:#16263d;--mine:#0d4b61;--shadow:0 18px 55px rgba(0,0,0,.32)}
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:12px;padding:11px 14px;background:#20334e;color:var(--text);font-weight:750;transition:.15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:active{transform:none}button.primary{background:linear-gradient(135deg,#0891b2,#0e7490)}button.good{background:#087f5b}button.danger{background:#7f1d1d}.iconbtn{padding:9px 11px;background:transparent;border-color:var(--line)}
-input,textarea{width:100%;background:#091322;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.09)}textarea{resize:vertical;min-height:110px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.45}
-.app{height:100%;display:grid;grid-template-columns:300px 1fr;overflow:hidden}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow:auto}.brand{font-size:25px;font-weight:900;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);margin-top:2px}.section{margin-top:20px}.section h3{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin:0 0 9px}.me{display:flex;gap:10px;align-items:center;background:var(--panel2);padding:11px;border-radius:14px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0e7490;font-weight:900}.peer{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px}.peer:hover{background:#18283f}.dot{width:9px;height:9px;border-radius:50%;background:#64748b}.dot.on{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.1)}.peer-info{min-width:0;flex:1}.peer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.peer-meta{font-size:11px;color:var(--muted);margin-top:2px}.empty{font-size:13px;color:var(--muted);line-height:1.5}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button:last-child{grid-column:1/-1}
-.main{display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#0b1423,#07101d);min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(13,24,40,.92);backdrop-filter:blur(10px)}.status{font-size:12px;color:var(--muted);margin-top:2px}.status strong{color:var(--text)}.messages{padding:20px;overflow:auto}.msg{max-width:min(760px,88%);margin:0 auto 12px}.msg.mine{margin-left:auto;margin-right:0}.msg-head{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;margin:0 5px 4px}.msg.mine .msg-head{justify-content:flex-end}.bubble{background:var(--bubble);border:1px solid #263b58;border-radius:15px 15px 15px 5px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.mine .bubble{background:var(--mine);border-radius:15px 15px 5px 15px;border-color:#1f627a}.hop{font-size:10px;color:#7dd3fc;margin-top:4px}.system{max-width:760px;margin:15px auto;text-align:center;color:var(--muted);font-size:12px}.empty-chat{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}.empty-chat .big{font-size:45px;margin-bottom:8px}.composer{display:flex;gap:9px;padding:12px 18px;border-top:1px solid var(--line);background:var(--panel)}.composer input{flex:1}.composer button{min-width:76px}.mobile-connect{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.74);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.show{display:flex}.card{width:min(700px,100%);max-height:94vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h2{margin:0 0 6px;font-size:22px}.card p{color:var(--muted);font-size:13px;line-height:1.55}.stepbar{display:flex;gap:7px;margin:14px 0}.step{flex:1;padding:8px;border-radius:9px;text-align:center;font-size:11px;background:#17263a;color:var(--muted)}.step.active{background:#0e4f64;color:#e6fbff}.notice{padding:11px 12px;border:1px solid #36516b;background:#102234;border-radius:12px;color:#cfe7f5;font-size:12px;line-height:1.55}.warn{border-color:#665126;background:#2a2110;color:#f6dfaa}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.tiny{font-size:11px;color:var(--muted)}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}.copyline{display:grid;grid-template-columns:1fr auto;gap:8px}.shortcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:900;letter-spacing:.16em;text-align:center}.hidden{display:none!important}.howto ol{padding-left:21px}.howto li{margin:9px 0;color:#d9e4f1;line-height:1.45}.pill{display:inline-block;padding:3px 7px;border-radius:999px;background:#17334a;color:#9eeaf5;font-size:10px;font-weight:800}.hr{height:1px;background:var(--line);margin:16px 0}
-@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:11px 12px}.mobile-connect{display:block}.messages{padding:14px}.composer{padding:10px}.msg{max-width:94%}.mobile-connect{display:block}.desktop-only{display:none!important}.top-actions{display:flex;gap:6px}.top-actions button{padding:8px 10px}.card{padding:16px}}
+:root{
+  --bg:#060b14;
+  --bg2:#0a1220;
+  --panel:rgba(12,20,34,.92);
+  --panel-solid:#0d1727;
+  --panel2:#111f33;
+  --panel3:#16263d;
+  --line:#223650;
+  --line2:#2c4563;
+  --text:#f7fbff;
+  --muted:#91a5bd;
+  --accent:#31d7ee;
+  --accent2:#55e6a5;
+  --danger:#fb7185;
+  --mine:#0d5269;
+  --bubble:#14243a;
+  --shadow:0 24px 80px rgba(0,0,0,.42);
+  --glow:0 0 0 1px rgba(49,215,238,.12),0 10px 40px rgba(49,215,238,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:
+radial-gradient(circle at 75% 10%,rgba(49,215,238,.08),transparent 28rem),
+radial-gradient(circle at 15% 90%,rgba(85,230,165,.045),transparent 24rem),
+var(--bg);color:var(--text)}
+body{overflow:hidden}
+button,input,textarea{font:inherit}
+button{
+  cursor:pointer;border:1px solid transparent;border-radius:13px;padding:11px 14px;
+  background:linear-gradient(180deg,#1b2c44,#16263b);color:var(--text);font-weight:800;
+  transition:transform .16s ease,filter .16s ease,border-color .16s ease,box-shadow .16s ease
+}
+button:hover{filter:brightness(1.13);transform:translateY(-1px);border-color:#34516f}
+button:active{transform:translateY(0) scale(.99)}
+button.primary{
+  background:linear-gradient(135deg,#0aa9c5,#087f9d);
+  box-shadow:0 10px 28px rgba(8,169,197,.18)
+}
+button.good{background:linear-gradient(135deg,#087f5b,#0b9b70)}
+button.danger{background:#641b2a;border-color:#843044}
+button.iconbtn{padding:9px 11px;background:rgba(255,255,255,.025);border-color:var(--line)}
+input,textarea{
+  width:100%;background:#08111f;border:1px solid var(--line);border-radius:13px;
+  color:var(--text);padding:12px 13px;outline:none;transition:.16s
+}
+input:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 4px rgba(49,215,238,.09)
+}
+textarea{resize:vertical;min-height:110px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.5}
+
+/* App shell */
+.app{height:100%;display:grid;grid-template-columns:320px 1fr;overflow:hidden}
+.sidebar{
+  background:linear-gradient(180deg,rgba(13,23,39,.97),rgba(8,15,27,.98));
+  border-right:1px solid var(--line);padding:18px;overflow:auto
+}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:25px;font-weight:950;letter-spacing:-.8px}
+.brand span{color:var(--accent)}
+.tag{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+.brand-mark{
+  width:39px;height:39px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0e7490,#0b3b52);border:1px solid #245e78;
+  box-shadow:var(--glow);font-size:19px
+}
+.section{margin-top:20px}
+.section h3{
+  font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#7188a2;margin:0 0 9px
+}
+.me{
+  display:flex;gap:11px;align-items:center;background:linear-gradient(135deg,#13253a,#101d30);
+  padding:12px;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.16)
+}
+.avatar{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0e7490,#0c4a6e);font-weight:950;flex:0 0 auto
+}
+.me-copy{min-width:0}
+.me-name{font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-status{display:flex;align-items:center;gap:6px;margin-top:3px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.08)}
+.peer{
+  display:flex;align-items:center;gap:9px;padding:10px;border-radius:12px;
+  border:1px solid transparent;transition:.15s
+}
+.peer:hover{background:#14243a;border-color:#223c58}
+.dot{width:9px;height:9px;border-radius:50%;background:#64748b;flex:0 0 auto}
+.dot.on{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.1)}
+.peer-info{min-width:0;flex:1}
+.peer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.empty{font-size:12px;color:var(--muted);line-height:1.55;padding:8px 2px}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side-actions button:first-child{grid-column:1/-1;padding:13px}
+.side-actions button:last-child{grid-column:1/-1}
+.side-link{
+  width:100%;display:flex;align-items:center;justify-content:flex-start;gap:9px;
+  text-align:left;background:transparent;border-color:transparent;color:#d7e3ef
+}
+.side-link:hover{background:#122238;border-color:var(--line)}
+.side-danger{margin-top:7px}
+.tiny{font-size:11px;color:var(--muted)}
+
+/* Main */
+.main{
+  display:grid;grid-template-rows:auto 1fr auto;
+  background:
+    radial-gradient(circle at 70% 15%,rgba(49,215,238,.035),transparent 25rem),
+    linear-gradient(180deg,#0b1423,#070e19);min-width:0
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;
+  border-bottom:1px solid var(--line);background:rgba(10,18,32,.82);backdrop-filter:blur(16px)
+}
+.room-title{display:flex;align-items:center;gap:10px}
+.room-icon{
+  width:37px;height:37px;border-radius:12px;display:grid;place-items:center;
+  background:#10283b;border:1px solid #24435d
+}
+.room-name{font-weight:900}
+.status{font-size:12px;color:var(--muted);margin-top:2px}
+.status strong{color:var(--text)}
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:rgba(255,255,255,.025);border-radius:999px;padding:7px 10px;font-size:11px;color:var(--muted)
+}
+.status-pill .s-dot{width:7px;height:7px;border-radius:50%;background:#64748b}
+.top-actions{display:flex;gap:7px;align-items:center}
+
+/* Messages */
+.messages{padding:24px;overflow:auto;scroll-behavior:smooth}
+.msg{max-width:min(760px,88%);margin:0 auto 14px}
+.msg.mine{margin-left:auto;margin-right:0}
+.msg-head{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;margin:0 5px 5px}
+.msg.mine .msg-head{justify-content:flex-end}
+.bubble{
+  background:linear-gradient(180deg,#172940,#13243a);border:1px solid #29415e;
+  border-radius:17px 17px 17px 6px;padding:11px 13px;white-space:pre-wrap;
+  overflow-wrap:anywhere;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.12)
+}
+.mine .bubble{
+  background:linear-gradient(180deg,#0f5b73,#0b4b61);border-radius:17px 17px 6px 17px;border-color:#28748e
+}
+.hop{font-size:10px;color:#70cce2;margin-top:5px}
+.system{
+  max-width:760px;margin:16px auto;text-align:center;color:#748aa3;font-size:11px;
+  display:flex;align-items:center;gap:10px
+}
+.system:before,.system:after{content:"";height:1px;background:var(--line);flex:1}
+.empty-chat{height:100%;min-height:300px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}
+.empty-chat-card{
+  width:min(520px,100%);padding:28px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(180deg,rgba(17,31,51,.75),rgba(10,19,32,.65));box-shadow:var(--shadow)
+}
+.empty-chat .big{
+  width:66px;height:66px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;
+  background:#102c3e;border:1px solid #24536a;font-size:29px
+}
+.empty-chat b{color:var(--text);font-size:18px}
+.empty-chat .hint{margin-top:7px;line-height:1.55}
+
+/* Composer */
+.composer{
+  display:flex;gap:9px;padding:13px 18px;border-top:1px solid var(--line);
+  background:rgba(10,18,31,.92);backdrop-filter:blur(14px)
+}
+.composer input{flex:1;min-width:0}
+.composer button{min-width:82px}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:14px;z-index:20;backdrop-filter:blur(8px)}
+.modal.show{display:flex}
+.card{
+  width:min(700px,100%);max-height:94vh;overflow:auto;
+  background:linear-gradient(180deg,#101d30,#0b1626);border:1px solid #2a425e;
+  border-radius:22px;padding:22px;box-shadow:var(--shadow)
+}
+.card h2{margin:0 0 6px;font-size:23px;letter-spacing:-.3px}
+.card p{color:var(--muted);font-size:13px;line-height:1.6}
+.stepbar{display:flex;gap:7px;margin:15px 0}
+.step{
+  flex:1;padding:9px;border-radius:10px;text-align:center;font-size:11px;
+  background:#17263a;color:#7188a2;border:1px solid transparent
+}
+.step.active{background:#0e4f64;color:#e6fbff;border-color:#236d83}
+.notice{
+  padding:12px 13px;border:1px solid #36516b;background:#102234;border-radius:13px;
+  color:#cfe7f5;font-size:12px;line-height:1.55
+}
+.warn{border-color:#665126;background:#2a2110;color:#f6dfaa}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.labelrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}
+.copyline{display:grid;grid-template-columns:1fr auto;gap:8px}
+.shortcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:950;letter-spacing:.16em;text-align:center}
+.hidden{display:none!important}
+.howto ol{padding-left:21px}
+.howto li{margin:10px 0;color:#d9e4f1;line-height:1.5}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#17334a;color:#9eeaf5;font-size:10px;font-weight:850}
+.hr{height:1px;background:var(--line);margin:17px 0}
+.tip-card{padding:11px 12px;border-radius:13px;background:#0c1b2c;border:1px solid var(--line);font-size:12px;color:#9eb2c9;line-height:1.5}
+
+/* Small screens */
+.mobile-connect{display:none}
+@media(max-width:760px){
+  body{overflow:hidden}
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .topbar{padding:11px 12px}
+  .room-icon{width:34px;height:34px}
+  .messages{padding:14px 12px}
+  .composer{padding:10px}
+  .msg{max-width:94%}
+  .mobile-connect{display:block}
+  .desktop-only{display:none!important}
+  .top-actions button{padding:8px 10px}
+  .card{padding:17px;border-radius:19px}
+  .stepbar{gap:4px}
+  .step{font-size:10px;padding:8px 5px}
+  .empty-chat-card{padding:22px 17px}
+}
+@media(max-width:430px){
+  .status-pill{display:none}
+  .composer button{min-width:68px;padding:11px 10px}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="sidebar">
-    <div class="brand">Mesh<span>Talk</span></div>
-    <div class="tag">Chat directly. Relay through friends. No internet.</div>
-    <div class="section"><div class="me"><div class="avatar" id="meAvatar">?</div><div><div id="meName">Not set</div><div class="tiny" id="meId"></div></div></div></div>
+    <div class="brand-row"><div>
+      <div class="brand">Mesh<span>Talk</span></div>
+      <div class="tag">Private chat • device to device • no internet</div>
+    </div><div class="brand-mark">⌁</div></div>
+    <div class="section"><div class="me"><div class="avatar" id="meAvatar">?</div><div class="me-copy"><div class="me-name" id="meName">Not set</div><div class="me-status"><span class="live-dot"></span><span class="tiny">This device</span></div><div class="tiny" id="meId"></div></div></div></div>
     <div class="section"><h3>Peers</h3><div id="peerList"><div class="empty">No direct peers yet.</div></div></div>
-    <div class="section"><h3>Connect</h3><div class="side-actions"><button class="primary" id="startBtn">＋ Start network</button><button id="joinBtn">Join</button><button id="inviteBtn">Create another invite</button></div></div>
-    <div class="section"><button style="width:100%" id="howBtn">How to use</button><div style="height:7px"></div><button style="width:100%" id="nameBtn">Change name</button><div style="height:7px"></div><button style="width:100%" id="clearBtn" class="danger">Clear chat</button></div>
+    <div class="section"><h3>Connect</h3><div class="side-actions"><button class="primary" id="startBtn">＋ Start a network</button><button id="joinBtn">Join a network</button><button id="inviteBtn">↻ Create another invite</button></div></div>
+    <div class="section"><button style="width:100%" id="howBtn">❓ How to use</button><div style="height:7px"></div><button style="width:100%" id="nameBtn">✎ Change my name</button><div style="height:7px"></div><button style="width:100%" id="clearBtn" class="danger">⌫ Clear chat</button></div>
   </aside>
 
   <main class="main">
@@ -92,7 +311,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify({me:state.me,messages:st
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x?.me)state.me=x.me;if(Array.isArray(x?.messages))state.messages=x.messages}catch(e){}if(!state.me)$('setupModal').classList.add('show');else renderIdentity();renderMessages()}
 function renderIdentity(){$('meName').textContent=state.me.name;$('meAvatar').textContent=initials(state.me.name);$('meId').textContent=state.me.id.slice(0,12)+'…'}
 function addSystem(t){$('messages').insertAdjacentHTML('beforeend','<div class="system">'+esc(t)+'</div>');$('messages').scrollTop=$('messages').scrollHeight}
-function renderMessages(){if(!state.messages.length){$('messages').innerHTML='<div class="empty-chat"><div><div class="big">💬</div><b>No messages yet</b><div style="margin-top:5px">Connect to another device, then say hello.</div></div></div>';return}$('messages').innerHTML='';for(const m of state.messages){const mine=m.senderId===state.me?.id;const d=new Date(m.ts);$('messages').insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''}"><div class="msg-head"><strong>${esc(m.senderName)}</strong><span>${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div><div class="bubble">${esc(m.text)}</div><div class="hop">${mine?'sent':'relayed'} · ${m.hops?m.hops+' hop'+(m.hops===1?'':'s'):''}</div></div>`)}$('messages').scrollTop=$('messages').scrollHeight}
+function renderMessages(){if(!state.messages.length){$('messages').innerHTML='<div class="empty-chat"><div class="empty-chat-card"><div class="big">💬</div><b>No messages yet</b><div class="hint">Connect another device to start a private chat. Your messages are stored locally in this browser.</div></div></div>';return}$('messages').innerHTML='';for(const m of state.messages){const mine=m.senderId===state.me?.id;const d=new Date(m.ts);$('messages').insertAdjacentHTML('beforeend',`<div class="msg ${mine?'mine':''}"><div class="msg-head"><strong>${esc(m.senderName)}</strong><span>${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div><div class="bubble">${esc(m.text)}</div><div class="hop">${mine?'sent':'relayed'} · ${m.hops?m.hops+' hop'+(m.hops===1?'':'s'):''}</div></div>`)}$('messages').scrollTop=$('messages').scrollHeight}
 function updateUI(){const direct=[...state.peers.values()].filter(p=>p.dc?.readyState==='open');$('peerList').innerHTML=direct.length?direct.map(p=>`<div class="peer"><span class="dot on"></span><div class="peer-info"><div class="peer-name">${esc(p.name||p.id.slice(0,8))}</div><div class="peer-meta">direct · ${p.distance||1} hop${(p.distance||1)===1?'':'s'}</div></div></div>`).join(''):'<div class="empty">No direct peers yet.<br>Use Start network or Join.</div>';$('netStatus').innerHTML=direct.length?`<strong>${direct.length} direct peer${direct.length===1?'':'s'}</strong> · mesh active`:'Offline · connect a device to start';$('messageInput').disabled=!direct.length;$('sendBtn').disabled=!direct.length;if(direct.length)$('messageInput').placeholder='Type a message…'}
 function sendPacket(peerId,obj){const p=state.peers.get(peerId);if(p?.dc?.readyState==='open')try{p.dc.send(JSON.stringify(obj))}catch(e){}}
 function broadcast(obj,except=null){for(const [pid,p] of state.peers)if(pid!==except&&p.dc?.readyState==='open')try{p.dc.send(JSON.stringify(obj))}catch(e){}}
